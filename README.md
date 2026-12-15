@@ -24,7 +24,8 @@
   <a href="#performance">Performance</a> &nbsp; | &nbsp;
   <a href="#installation">Installation</a> &nbsp; | &nbsp;
   <a href="#getting-started">Getting started</a> &nbsp; | &nbsp;
-  <a href="#citation">BibTeX</a>
+  <a href="#citation">BibTeX</a> ·
+  <a href="#related-publications">Related publications</a>
 </p>
 
 > **Publication:** IEEE Transactions on Instrumentation and Measurement, vol. 74, Article 5023015, 2025. Published March 14, 2025.
@@ -291,6 +292,32 @@ If you use AAPCNet in your research, please cite:
   pages   = {1--15},
   doi     = {10.1109/TIM.2025.3550626},
   note    = {Article 5023015}
+}
+```
+
+## Related publications
+
+Explore our related polyp segmentation research:
+
+### ADPNet
+
+**ADPNet: Attention-Driven Dual-Path Network for automated polyp segmentation in colonoscopy**
+
+Mukhtiar Khan, Inam Ullah, Nadeem Khan, Sumaira Hussain, and Muhammad Ilyas Khattak. *Image and Vision Computing*, vol. 162, article 105648 (2025).
+
+[Paper / DOI](https://doi.org/10.1016/j.imavis.2025.105648) · [Source code and results](https://github.com/Mkhan143/ADPNet)
+
+#### BibTeX citation for ADPNet
+
+```bibtex
+@article{khan2025adpnet,
+  author  = {Khan, Mukhtiar and Ullah, Inam and Khan, Nadeem and Hussain, Sumaira and Khattak, Muhammad Ilyas},
+  title   = {{ADPNet}: Attention-Driven Dual-Path Network for automated polyp segmentation in colonoscopy},
+  journal = {Image and Vision Computing},
+  volume  = {162},
+  pages   = {105648},
+  year    = {2025},
+  doi     = {10.1016/j.imavis.2025.105648}
 }
 ```
 
