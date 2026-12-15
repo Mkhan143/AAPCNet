@@ -39,11 +39,11 @@ AAPCNet is a CNN-based encoder–decoder for pixel-level polyp segmentation in c
 
 The overall AAPCNet architecture combines a Res2Net-50 encoder, a DAFM bottleneck and progressive SCFM–residual refinement in the decoder. See Fig. 2 of the [published paper](https://doi.org/10.1109/TIM.2025.3550626).
 
-<!-- Architecture asset: upload the supplied figure at assets/aapcnet_architecture.webp, then enable the following image markup.
 <p align="center">
-  <img src="assets/aapcnet_architecture.webp" alt="Overall architecture of AAPCNet" width="100%">
+  <img src="fu2-3550626-large.gif" alt="Overall architecture of AAPCNet" width="100%">
 </p>
--->
+
+<p align="center"><em>Overall architecture of AAPCNet.</em></p>
 
 | Component | Function |
 | --- | --- |
@@ -52,18 +52,6 @@ The overall AAPCNet architecture combines a Res2Net-50 encoder, a DAFM bottlenec
 | Spatial Contextual Fusion Module (SCFM) | Parallel channel and spatial attention refine features and suppress irrelevant background information. |
 | Progressive decoder | Bilinear upsampling, skip concatenation and SCFM–residual block–SCFM refinement progressively recover spatial detail. |
 | Prediction head | 1 × 1 convolution followed by sigmoid produces a polyp probability map. |
-
-```mermaid
-flowchart TD
-    A["RGB colonoscopy image"] --> B["Res2Net-50 encoder"]
-    B --> C["DAFM bottleneck"]
-    C --> D["Progressive decoder: SCFM–RB–SCFM"]
-    B -->|"Multilevel skip features"| D
-    D --> E["1 × 1 convolution + sigmoid"]
-    E --> F["Polyp probability map"]
-```
-
-Conceptual architecture summary based on Section III and Fig. 2 of the published paper.
 
 DAFM includes asymmetric dilation pairs (1,1), (2,3), (3,6), (4,9), atrous rates 6, 12 and 18, and a pooled context branch. The branches are fused by concatenation and 1 × 1 convolution. SCFM combines channel-refined and spatially refined features by elementwise summation. The training objective combines focal and Tversky losses (Eq. 21).
 
@@ -249,7 +237,7 @@ As reported in the paper, this work received support in part from the National N
 
 ## License
 
-Code licensing will be specified with the implementation. Dataset terms and publisher copyright apply independently. The publisher's PDF and figures are not redistributed here.
+Code licensing will be specified with the implementation. Dataset terms and publisher copyright apply independently. The publisher's full PDF is not redistributed here. The architecture figure is provided for research reference; applicable copyright and reuse terms remain in effect.
 
 ## Citation
 
