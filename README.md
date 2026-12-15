@@ -1,1 +1,265 @@
-# AAPCNet
+# Attention-Guided Asymmetric Multiscale Polyp Segmentation Network (AAPCNet)
+
+<p align="center">
+  <strong>IEEE Transactions on Instrumentation and Measurement (2025)</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Mkhan143">Mukhtiar Khan</a><sup>1</sup>,
+  Shujun Fu<sup>1,*</sup>, and Inam Ullah<sup>2,*</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup> School of Mathematics, Shandong University, Jinan, China<br>
+  <sup>2</sup> School of Computer Science and Technology, Shandong Jianzhu University, Jinan, China<br>
+  <sup>*</sup> Corresponding authors
+</p>
+
+<p align="center">
+  <a href="https://doi.org/10.1109/TIM.2025.3550626">Paper</a> &nbsp; | &nbsp;
+  <a href="#overview">Overview</a> &nbsp; | &nbsp;
+  <a href="#architecture">Architecture</a> &nbsp; | &nbsp;
+  <a href="#datasets">Datasets</a> &nbsp; | &nbsp;
+  <a href="#experimental-protocols">Splits</a> &nbsp; | &nbsp;
+  <a href="#performance">Performance</a> &nbsp; | &nbsp;
+  <a href="#installation">Installation</a> &nbsp; | &nbsp;
+  <a href="#getting-started">Getting started</a> &nbsp; | &nbsp;
+  <a href="#citation">BibTeX</a>
+</p>
+
+> **Publication:** IEEE Transactions on Instrumentation and Measurement, vol. 74, Article 5023015, 2025. Published March 14, 2025.
+>
+> **Code release:** This is the official AAPCNet project repository. The paper is published. The implementation, tested dependencies, split manifests and reproducibility scripts are pending upload; this README documents the published method and experiments.
+
+## Overview
+
+AAPCNet is a CNN-based encoder–decoder for pixel-level polyp segmentation in colonoscopy images. It addresses variations in polyp size and shape, ambiguous boundaries and multilevel feature integration. It combines a Res2Net-50 backbone, a multiscale context module and a progressive attention-guided decoder. The study evaluates six named benchmarks, including multicentre PolypGen data, and reports 32.55 million model parameters.
+
+## Architecture
+
+| Component | Function |
+| --- | --- |
+| Res2Net-50 encoder | Bottle2neck split-aggregation extracts hierarchical features. |
+| Deep Aggregation and Fusion Module (DAFM) | Asymmetric dilated convolution, atrous convolution and global pooling capture multiscale context and mitigate gridding artifacts. |
+| Spatial Contextual Fusion Module (SCFM) | Parallel channel and spatial attention refine features and suppress irrelevant background information. |
+| Progressive decoder | Bilinear upsampling, skip concatenation and SCFM–residual block–SCFM refinement progressively recover spatial detail. |
+| Prediction head | 1 × 1 convolution followed by sigmoid produces a polyp probability map. |
+
+```mermaid
+flowchart TD
+    A["RGB colonoscopy image"] --> B["Res2Net-50 encoder"]
+    B --> C["DAFM bottleneck"]
+    C --> D["Progressive decoder: SCFM–RB–SCFM"]
+    B -->|"Multilevel skip features"| D
+    D --> E["1 × 1 convolution + sigmoid"]
+    E --> F["Polyp probability map"]
+```
+
+Conceptual architecture summary based on Section III and Fig. 2 of the published paper.
+
+DAFM includes asymmetric dilation pairs (1,1), (2,3), (3,6), (4,9), atrous rates 6, 12 and 18, and a pooled context branch. The branches are fused by concatenation and 1 × 1 convolution. SCFM combines channel-refined and spatially refined features by elementwise summation. The training objective combines focal and Tversky losses (Eq. 21).
+
+## Datasets
+
+| Dataset | Images described in the study | Data access |
+| --- | ---: | --- |
+| Kvasir-SEG (Kvasir) | 1,000 | [Simula official dataset](https://datasets.simula.no/kvasir-seg/) |
+| CVC-ClinicDB (CVC-612) | 612 | [Grand Challenge](https://polyp.grand-challenge.org/CVCClinicDB/) · [PraNet benchmark](https://github.com/DengPingFan/PraNet) |
+| CVC-ColonDB | 380 | [PraNet benchmark](https://github.com/DengPingFan/PraNet) · [Kaggle mirror](https://www.kaggle.com/datasets/longvil/cvc-colondb) |
+| ETIS-LaribPolypDB | 196 | [PraNet benchmark](https://github.com/DengPingFan/PraNet) · [Kaggle mirror](https://www.kaggle.com/datasets/nguyenvoquocduong/etis-laribpolypdb) |
+| EndoScene (CVC-300 test subset) | 60 | [EndoScene reference paper](https://doi.org/10.1155/2017/4037190) · [PraNet benchmark](https://github.com/DengPingFan/PraNet) |
+| PolypGen | 1,537 single images in the described dataset | [Official Synapse dataset](https://doi.org/10.7303/syn26376615) · [Scientific Data paper](https://doi.org/10.1038/s41597-023-01981-y) |
+
+Counts refer to the benchmark variants described in the AAPCNet publication. PolypGen Table IV covers centres C1, C2 and C6; 1,537 describes the broader single-image collection, not the exact evaluated count. PraNet links provide an established benchmark distribution and Kaggle links are secondary mirrors. Dataset providers' access, licensing and citation requirements apply. Raw clinical data are not redistributed here.
+
+## Experimental protocols
+
+The paper follows the PraNet training protocol and reports the following configurations (Sections IV-B, IV-D and IV-F).
+
+| Experiment | Training | Testing |
+| --- | --- | --- |
+| In-domain learning | 90% of Kvasir and CVC-ClinicDB | Remaining 10% |
+| Training-ratio sensitivity | 80% or 70% | Remaining 20% or 30% |
+| Unseen-dataset generalization (Table II) | Entire Kvasir and CVC-ClinicDB, as described in Section IV-F | ETIS-Larib (196), CVC-ColonDB (380), EndoScene (60) |
+| Cross-dataset transfer (Table III) | CVC-ColonDB + ETIS-Larib | CVC-ClinicDB |
+| Cross-dataset transfer (Table III) | CVC-ColonDB | CVC-ClinicDB |
+| Multicentre transfer (Table IV) | Kvasir | PolypGen C1, C2, C6 |
+
+The public PraNet benchmark documents 100 Kvasir and 62 CVC-ClinicDB test images in its 90/10 configuration. These are reference benchmark counts, not verified AAPCNet file assignments. The paper does not specify exact image identifiers, random seeds, separate validation assignments or patient-level separation sufficiently to reproduce those partitions from the text alone. Exact split manifests and preparation scripts will be added if available with the implementation.
+
+## Training configuration
+
+Published settings (Section IV-A):
+
+| Setting | Configuration |
+| --- | --- |
+| Framework | PyTorch 1.11.0 |
+| GPU | NVIDIA GeForce RTX 3090, 24 GB |
+| Driver / NVIDIA-SMI | 560.35.03 |
+| System-reported CUDA | 12.6 |
+| Image and mask size | 256 × 256 |
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Batch size | 16 |
+| Maximum epochs | 128 |
+| Loss | Weighted focal + Tversky |
+| Reported loss hyperparameters | α = 0.5, β = 0.4, γ = 2 |
+
+Reported augmentation includes cropping, flipping, dropout, rotation, brightness adjustment, Gaussian noise and contrast adjustment. Exact augmentation settings and loss implementation will be documented with the code. System-reported CUDA is not necessarily the runtime bundled with the PyTorch wheel.
+
+## Performance
+
+Results transcribed from the published tables. All metrics are fractions; higher values indicate better performance.
+
+### In-domain evaluation (Table I)
+
+| Dataset | mDice ↑ | mIoU ↑ | Recall ↑ | Precision ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| Kvasir | 0.927 | 0.877 | 0.932 | 0.932 |
+| CVC-ClinicDB | 0.940 | 0.895 | 0.954 | 0.935 |
+
+### Unseen-dataset generalization (Table II)
+
+| Dataset | mDice ↑ | mIoU ↑ | Recall ↑ | Precision ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| ETIS-Larib | 0.798 | 0.726† | 0.892 | 0.758 |
+| CVC-ColonDB | 0.793 | 0.713 | 0.829 | 0.818 |
+| EndoScene | 0.901 | 0.821 | 0.951 | 0.853 |
+
+† Table II reports ETIS-Larib mIoU as 0.726; Section IV-F and Table V report 0.716. Both published values are retained in their respective contexts pending verification against the experimental records.
+
+### Cross-dataset evaluation (Table III)
+
+| Training | Testing | mDice ↑ | mIoU ↑ | Recall ↑ | Precision ↑ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CVC-ColonDB + ETIS-Larib | CVC-ClinicDB | 0.821 | 0.741 | 0.851 | 0.855 |
+| CVC-ColonDB | CVC-ClinicDB | 0.771 | 0.690 | 0.843 | 0.804 |
+
+### Multicentre PolypGen evaluation (Table IV)
+
+Models are trained on Kvasir.
+
+| Centre | mDice ↑ | mIoU ↑ | Recall ↑ | Precision ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 0.840 | 0.771 | 0.882 | 0.835 |
+| C2 | 0.781 | 0.713 | 0.875 | 0.784 |
+| C6 | 0.802 | 0.739 | 0.840 | 0.829 |
+
+### Ablation study (Table V)
+
+Mean Dice / mean IoU.
+
+| Dataset | Baseline | Without DAFM | Without SCFM | Full AAPCNet |
+| --- | --- | --- | --- | --- |
+| Kvasir | 0.899 / 0.845 | 0.909 / 0.859 | 0.911 / 0.855 | **0.927 / 0.877** |
+| CVC-ClinicDB | 0.930 / 0.880 | 0.920 / 0.881 | 0.929 / 0.878 | **0.940 / 0.895** |
+| CVC-ColonDB | 0.743 / 0.675 | 0.754 / 0.680 | 0.779 / 0.701 | **0.793 / 0.713** |
+| ETIS-Larib | 0.718 / 0.649 | 0.757 / 0.681 | 0.724 / 0.635 | **0.798 / 0.716** |
+
+### Computational efficiency (Table VI)
+
+| Model | Parameters (M) |
+| --- | ---: |
+| U-Net | 17.3 |
+| PraNet | 32.56 |
+| HarDNet | 33.34 |
+| TransUNet | 105.5 |
+| DoubleUNet | 144.1 |
+| AAPCNet | 32.55 |
+
+AAPCNet compares favourably with the reported CNN-based methods and is competitive with selected transformer-based networks; it does not lead every metric. Parameter count is not a measured inference-speed or memory benchmark. Reflections, bubbles and very small low-contrast polyps remain challenging (Fig. 8).
+
+## Requirements
+
+Preliminary environment guide, not a verified dependency lockfile:
+
+| Component | Purpose |
+| --- | --- |
+| Python 3 | Runtime |
+| PyTorch (1.11.0 in the paper) | Model training and inference |
+| torchvision | Image transformations and tensor utilities |
+| NumPy | Numerical operations |
+| Pillow or OpenCV | Image and mask I/O |
+| Matplotlib | Visualization |
+| CUDA-compatible PyTorch build | Recommended for GPU training |
+
+Exact Python and auxiliary package versions, Res2Net initialization and the tested dependency manifest must be confirmed against the implementation. The RTX 3090 is the reported training device, not a minimum hardware requirement.
+
+## Installation
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Mkhan143/AAPCNet.git
+cd AAPCNet
+```
+
+### Create an isolated environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+On Windows, use the corresponding virtual-environment activation script. Consult the [PyTorch previous versions guide](https://pytorch.org/get-started/previous-versions/) for compatible builds.
+
+### Install dependencies after the implementation is uploaded
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The last command is a planned release instruction. The dependency manifest and executable scripts are not yet available in this repository.
+
+## Getting started
+
+1. Obtain images and pixel-level segmentation masks from the selected dataset.
+2. Pair images with masks and prepare the required experimental partitions.
+3. Resize images and masks to 256 × 256, preserving discrete mask labels. Apply consistent spatial transformations to paired samples during training.
+4. Train the Res2Net-50-based AAPCNet with the reported focal–Tversky objective and Adam settings.
+5. Load a trained checkpoint for inference and generate sigmoid polyp probability maps.
+6. Convert probability maps to masks using the evaluation threshold and compare with ground truth using mean Dice, mean IoU, recall and precision. Keep external test sets separate from training and model selection.
+
+The precise commands, normalization, file formats, checkpoint paths and thresholds will be documented once the source code is provided. AAPCNet is intended for research, not clinical diagnosis.
+
+## Code and model availability
+
+- [x] Published paper and citation
+- [x] Architecture and experimental documentation
+- [x] Data links and reported split protocols
+- [ ] Implementation and verified dependency manifest
+- [ ] Exact split files, training and evaluation scripts
+- [ ] Trained checkpoints, subject to availability
+- [ ] Runnable inference examples
+
+## Acknowledgements
+
+We thank the developers of [Res2Net](https://github.com/Res2Net/Res2Net-PretrainedModels), [PraNet](https://github.com/DengPingFan/PraNet) and [PyTorch](https://pytorch.org/) for their contributions to open research and software. We acknowledge the researchers, clinicians and annotators responsible for Kvasir-SEG, CVC-ClinicDB, CVC-ColonDB, ETIS-Larib, EndoScene and PolypGen.
+
+As reported in the paper, this work received support in part from the National Natural Science Foundation of China (12071263, 11971269, 12171285, 12371492), Young Taishan Scholars Program (TSQN202211321), Distinguished Taishan Scholars Program (TSTP20231251), and Innovation Ability Improvement Project of Science and Technology-Based Small and Medium-sized Enterprises in Shandong Province (2022TSGC2072).
+
+## License
+
+Code licensing will be specified with the implementation. Dataset terms and publisher copyright apply independently. The publisher's PDF and figures are not redistributed here.
+
+## Citation
+
+If you use AAPCNet in your research, please cite:
+
+```bibtex
+@article{khan2025aapcnet,
+  author  = {Khan, Mukhtiar and Fu, Shujun and Ullah, Inam},
+  title   = {Attention-Guided Asymmetric Multiscale Polyp Segmentation Network},
+  journal = {IEEE Transactions on Instrumentation and Measurement},
+  year    = {2025},
+  volume  = {74},
+  pages   = {1--15},
+  doi     = {10.1109/TIM.2025.3550626},
+  note    = {Article 5023015}
+}
+```
+
+## Contact
+
+Questions about the method or code release may be posted in the [Issues](https://github.com/Mkhan143/AAPCNet/issues) section.
