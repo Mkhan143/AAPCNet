@@ -167,7 +167,13 @@ AAPCNet compares favourably with the reported CNN-based methods and is competiti
 
 ## Prediction masks and comparative results
 
-The authors have retained prediction masks for AAPCNet and comparative methods (ACSNet, DCRNet, EU-Net, MSEG, PraNet, SANet, SFA, UNet and UNetPlusPlus). The prediction archive is pending public release. The download link, dataset mapping, mask format, evaluation protocol and archive checksum will be documented in [results/README.md](results/README.md) after verification. Ground-truth data must be obtained from the original providers unless redistribution is explicitly permitted. Saved binary masks can support thresholded segmentation metrics; full ROC and precision–recall curves require continuous scores or probability maps. No new benchmark reproduction is claimed.
+The saved polyp segmentation predictions of AAPCNet and nine comparative models can be downloaded from the following archive:
+
+**[Download AAPCNet and all comparative model prediction masks (Google Drive)](https://drive.google.com/file/d/1p7kJzzbXyAvK-wKSxNNboJJj7avkFqMO/view?usp=drive_link)**
+
+Included methods: **AAPCNet (ours)**, ACSNet, DCRNet, EU-Net, MSEG, PraNet, SANet, SFA, UNet (U-Net), and UNetPlusPlus (U-Net++).
+
+These prediction masks are provided for comparative evaluation, computation of segmentation metrics and qualitative visualization. See [results/README.md](results/README.md) for the archive organization and evaluation notes. Ground-truth masks remain subject to the respective dataset providers' terms. Saved binary masks support thresholded segmentation metrics; full ROC and precision–recall curves require continuous prediction scores. The archive link is author-provided; its contents and public download permissions have not been independently verified.
 
 See the [reproduction guide](REPRODUCTION.md), [local verification report](VERIFICATION.md), [release notes](RELEASE_NOTES.md) and [candidate experiment manifest](configs/paper_experiments.json). Executable files are pending upload.
 

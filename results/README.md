@@ -1,8 +1,12 @@
 # Prediction masks and comparison results
 
-**Download:** Pending release; no public archive link has been supplied yet.
+**Download:** [AAPCNet and all comparative model prediction masks (Google Drive)](https://drive.google.com/file/d/1p7kJzzbXyAvK-wKSxNNboJJj7avkFqMO/view?usp=drive_link)
 
-Proposed layout (preserve original filenames):
+Included methods: **AAPCNet (ours)**, ACSNet, DCRNet, EU-Net, MSEG, PraNet, SANet, SFA, UNet (U-Net), and UNetPlusPlus (U-Net++).
+
+The archive is supplied by the authors. Its exact contents and public download permissions have not been independently verified.
+
+Author-reported folder layout (preserve original filenames):
 
 ```text
 Compared_Results/
