@@ -165,6 +165,12 @@ Mean Dice / mean IoU.
 
 AAPCNet compares favourably with the reported CNN-based methods and is competitive with selected transformer-based networks; it does not lead every metric. Parameter count is not a measured inference-speed or memory benchmark. Reflections, bubbles and very small low-contrast polyps remain challenging (Fig. 8).
 
+## Prediction masks and comparative results
+
+The authors have retained prediction masks for AAPCNet and comparative methods (ACSNet, DCRNet, EU-Net, MSEG, PraNet, SANet, SFA, UNet and UNetPlusPlus). The prediction archive is pending public release. The download link, dataset mapping, mask format, evaluation protocol and archive checksum will be documented in [results/README.md](results/README.md) after verification. Ground-truth data must be obtained from the original providers unless redistribution is explicitly permitted. Saved binary masks can support thresholded segmentation metrics; full ROC and precision–recall curves require continuous scores or probability maps. No new benchmark reproduction is claimed.
+
+See the [reproduction guide](REPRODUCTION.md), [local verification report](VERIFICATION.md), [release notes](RELEASE_NOTES.md) and [candidate experiment manifest](configs/paper_experiments.json). Executable files are pending upload.
+
 ## Requirements
 
 Preliminary environment guide, not a verified dependency lockfile:
