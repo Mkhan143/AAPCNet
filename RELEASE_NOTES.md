@@ -1,6 +1,6 @@
 # Release notes — AAPCNet portable release candidate
 
-> **Availability:** This document describes the prepared local reproduction suite. Executable source files, trained checkpoints and exact splits are not yet available in this repository. Verification results refer to that local candidate, not a new reproduction of the published benchmarks.
+> **Availability:** The source-derived reproduction candidate is included in this repository. Original trained checkpoints and exact splits remain unavailable. Verification results concern the local candidate, not a new reproduction of the published benchmarks.
 
 ## Preserved
 - Active classes in the latest `M_Model.py`, extracted via Python AST so commented experiments are excluded. Res2Net active classes from `ResNetv2.py` retained. Internal parameter keys and tensor computations preserved. Optional heatmap normalization now guards against a zero maximum.

@@ -1,6 +1,6 @@
 # AAPCNet paper reproduction: provenance and runbook
 
-> **Availability:** This document describes the prepared local reproduction suite. Executable source files, trained checkpoints and exact splits are not yet available in this repository. Verification results refer to that local candidate, not a new reproduction of the published benchmarks.
+> **Availability:** The source-derived reproduction candidate is included in this repository. Original trained checkpoints and exact splits remain unavailable. Verification results concern the local candidate, not a new reproduction of the published benchmarks.
 
 Paper: Mukhtiar Khan, Shujun Fu and Inam Ullah, IEEE TIM 74 (2025), DOI 10.1109/TIM.2025.3550626.
 

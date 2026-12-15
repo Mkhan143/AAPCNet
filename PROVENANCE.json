@@ -1,0 +1,24 @@
+{
+  "M_Model.py": "4e4bad2108e59ace35386ebbadea7d0dabc2c7462132bbde61ab59431e20ce40",
+  "ResNetv2.py": "52ed24578582df045a3b7b0760c37e591f0b15fac9c6234d81d86e8129d125a6",
+  "train2.py": "528dffde15949741cdfd477f0a17c402df56a95e4841e680b6b40aab7a8ab6a5",
+  "test.py": "42d545e0115d7a0848f94d7feec3e910ea5e766ac3d2702f32ea0e2cb0db6e49",
+  "metrics.py": "09d2ddfef5f140ce545e39cf76c99b14d0af651cb10f8c452c9a7bf43fcf4542",
+  "utils.py": "e22df3a6f268092c079a4be79e7b25927dbbbade4b86c858b2ec938c7cef5fd4",
+  "new_archive_sha256": "4b7fd4703da62430ee7dbd6d1abde94d2bca7054371437b85bf88b1dfece15af",
+  "new_archive_files": {
+    "Dice_Curve.py": "110deaafa3ae1f174ffc2ad1598efc931a6e534888781fc9a0cdde4057b12718",
+    "M_M0del.py": "1b26ccd8d43cea8fd1d52b1c6391fe254b341d7e7d67b90f06ec44d84abb7b5e",
+    "M_Model_Method2.py": "4e4bad2108e59ace35386ebbadea7d0dabc2c7462132bbde61ab59431e20ce40",
+    "PR_Curve.py": "e3e17bc967856c50e1eecdc3044d877eac6058941b20ac719144a201672343e0",
+    "ROC.py": "8ddd53726eca273c9d359fad8990be6d86647cb602d61e21c169ce750a15266f",
+    "ResNetv2.py": "061f5a3b7fc678ce4f83ee8f279cf2fb718701ab9f34d39d814136111bf67e72",
+    "Test_Compaire.py": "5a5f208341e7e71a8f3592c776b74e0ed505bab3494bb5c45b53caaa286f39f2",
+    "metrics.py": "622873cfe17cab8c9ea7a7ce717a2f953e3f542c02069878f2183ab61b13fc9a",
+    "resnet_copy.py": "3d04b29689f2b806c6464986b13aaf0d31400805633a654b1411a22b39d777b1",
+    "test.py": "3b0bb7330d9021bac18fc3103afc9355159e6af187b0a005d1bba9bf2810efd0",
+    "train2.py": "35d9cbdc970c9822ecbdfd3fe147997d1594b4f70e04e3cf81c40d356341dfae",
+    "training_config.yaml": "97d6482d3f383d5e347ad6eaaeaa4b40c412c095d91c24aff174906764d3134d",
+    "utils.py": "58ad78baa93938287a6340a152d54de20ce80b6ec66918b8fc3c084f6a9d610c"
+  }
+}

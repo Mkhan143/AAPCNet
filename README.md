@@ -29,7 +29,7 @@
 
 > **Publication:** IEEE Transactions on Instrumentation and Measurement, vol. 74, Article 5023015, 2025. Published March 14, 2025.
 >
-> **Code release:** This is the official AAPCNet project repository. The paper is published. The implementation, tested dependencies, split manifests and reproducibility scripts are pending upload; this README documents the published method and experiments.
+> **Code release:** The runnable AAPCNet reproduction candidate is available in this repository. The active Res2Net-based source architecture is preserved, including the historical parameter names (32,547,252 parameters). The historical source differs from parts of the paper; original trained checkpoints, exact split manifests and authenticated ablation implementations remain unavailable. Published benchmark scores have not yet been independently reproduced.
 
 ## Overview
 
@@ -101,7 +101,7 @@ Published settings (Section IV-A):
 | Loss | Weighted focal + Tversky |
 | Reported loss hyperparameters | α = 0.5, β = 0.4, γ = 2 |
 
-Reported augmentation includes cropping, flipping, dropout, rotation, brightness adjustment, Gaussian noise and contrast adjustment. Exact augmentation settings and loss implementation will be documented with the code. System-reported CUDA is not necessarily the runtime bundled with the PyTorch wheel.
+Reported augmentation includes cropping, flipping, dropout, rotation, brightness adjustment, Gaussian noise and contrast adjustment. The [release notes](RELEASE_NOTES.md) describe the available source-derived loss and preprocessing options; exact historical augmentation settings remain unverified. System-reported CUDA is not necessarily the runtime bundled with the PyTorch wheel.
 
 ## Performance
 
@@ -175,71 +175,97 @@ Included methods: **AAPCNet (ours)**, ACSNet, DCRNet, EU-Net, MSEG, PraNet, SANe
 
 These prediction masks are provided for comparative evaluation, computation of segmentation metrics and qualitative visualization. See [results/README.md](results/README.md) for the archive organization and evaluation notes. Ground-truth masks remain subject to the respective dataset providers' terms. Saved binary masks support thresholded segmentation metrics; full ROC and precision–recall curves require continuous prediction scores. The archive is shared publicly according to the authors; its contents and download permissions have not been independently verified.
 
-See the [reproduction guide](REPRODUCTION.md), [local verification report](VERIFICATION.md), [release notes](RELEASE_NOTES.md) and [candidate experiment manifest](configs/paper_experiments.json). Executable files are pending upload.
+See the [reproduction guide](REPRODUCTION.md), [local verification report](VERIFICATION.md), [release notes](RELEASE_NOTES.md) and [candidate experiment manifest](configs/paper_experiments.json). The executable source files are included in this repository.
 
 ## Requirements
 
-Preliminary environment guide, not a verified dependency lockfile:
-
-| Component | Purpose |
-| --- | --- |
-| Python 3 | Runtime |
-| PyTorch (1.11.0 in the paper) | Model training and inference |
-| torchvision | Image transformations and tensor utilities |
-| NumPy | Numerical operations |
-| Pillow or OpenCV | Image and mask I/O |
-| Matplotlib | Visualization |
-| CUDA-compatible PyTorch build | Recommended for GPU training |
-
-Exact Python and auxiliary package versions, Res2Net initialization and the tested dependency manifest must be confirmed against the implementation. The RTX 3090 is the reported training device, not a minimum hardware requirement.
+Install a platform-appropriate PyTorch build (CPU or CUDA) and the dependencies in [requirements.txt](requirements.txt). The current release was exercised on Python 3.13.5 and PyTorch 2.10.0+cpu. See [VERIFICATION.md](VERIFICATION.md) for details. These are dependency ranges rather than an exact historical lockfile. The original paper reports PyTorch 1.11.0.
 
 ## Installation
-
-### Clone the repository
 
 ```bash
 git clone https://github.com/Mkhan143/AAPCNet.git
 cd AAPCNet
-```
-
-### Create an isolated environment
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-```
-
-On Windows, use the corresponding virtual-environment activation script. Consult the [PyTorch previous versions guide](https://pytorch.org/get-started/previous-versions/) for compatible builds.
-
-### Install dependencies after the implementation is uploaded
-
-```bash
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
 
-The last command is a planned release instruction. The dependency manifest and executable scripts are not yet available in this repository.
+Select the appropriate [PyTorch wheel](https://pytorch.org/get-started/locally/) for your hardware. On Windows use the corresponding virtual environment activation command. No pretrained file is required for the unit tests.
 
 ## Getting started
 
-1. Obtain images and pixel-level segmentation masks from the selected dataset.
-2. Pair images with masks and prepare the required experimental partitions.
-3. Resize images and masks to 256 × 256, preserving discrete mask labels. Apply consistent spatial transformations to paired samples during training.
-4. Train the Res2Net-50-based AAPCNet with the reported focal–Tversky objective and Adam settings.
-5. Load a trained checkpoint for inference and generate sigmoid polyp probability maps.
-6. Convert probability maps to masks using the evaluation threshold and compare with ground truth using mean Dice, mean IoU, recall and precision. Keep external test sets separate from training and model selection.
+### Python API
 
-The precise commands, normalization, file formats, checkpoint paths and thresholds will be documented once the source code is provided. AAPCNet is intended for research, not clinical diagnosis.
+```python
+import torch
+from models import AAPCNet
+
+model = AAPCNet().eval()
+with torch.inference_mode():
+    logits = model(torch.rand(1, 3, 256, 256))
+    probabilities = logits.sigmoid()
+```
+
+This is an API check using random weights; load a trained checkpoint for meaningful inference.
+
+### Training
+
+Prepare matching image/mask folders with the actual study partitions (see [splits/README.md](splits/README.md)). The source-derived historical configuration preserves the original active loss and metric conventions, while the corrected and paper-equation configurations are distinct, unverified experimental options. The new data augmentation pipeline is not a bitwise historical replay.
+
+```bash
+python scripts/download_weights.py --output-dir checkpoints
+
+python train.py --config configs/historical.json --train-images data/Kvasir/train/images --train-masks data/Kvasir/train/masks --backbone-weights checkpoints/res2net50_v1b_26w_4s-3cf99910.pth --device cuda:0 --output runs/kvasir_historical
+```
+
+The downloaded checkpoint is the upstream ImageNet Res2Net backbone, not trained AAPCNet weights. The upstream download has not been verified here. Use a valid independent validation set for configurations with validation-based model selection.
+
+### Evaluation and inference
+
+```bash
+python test.py --images data/Kvasir/test/images --masks data/Kvasir/test/masks --checkpoint runs/kvasir_historical/best.pth --legacy-mask --save-probabilities --device cuda:0 --output runs/kvasir_test
+
+python inference.py --image sample.jpg --checkpoint runs/kvasir_historical/best.pth --output prediction.png
+```
+
+Evaluation writes masks, per-image metrics, and a summary. Use the original trained checkpoints and exact preprocessing to compare against published results.
+
+### Reproduce experiments
+
+```bash
+python reproduce.py --manifest configs/paper_experiments.json --data-root data --checkpoint-root checkpoints --mode check
+```
+
+See [REPRODUCTION.md](REPRODUCTION.md) for checkpoint evaluation, candidate retraining, ablation limitations, and comparative mask evaluation. Reconstructed ablations require explicit opt-in. Published scores are references, not newly computed results.
+
+## Source code
+
+| File | Purpose |
+| --- | --- |
+| [models/aapcnet.py](models/aapcnet.py) | AAPCNet model and candidate ablations |
+| [models/res2net.py](models/res2net.py) | Res2Net-50 backbone |
+| [train.py](train.py) | Training and optional validation |
+| [test.py](test.py) | Checkpoint evaluation |
+| [inference.py](inference.py) | Single-image prediction |
+| [reproduce.py](reproduce.py) | Manifest-driven reproduction |
+| [data.py](data.py), [losses.py](losses.py), [metrics.py](metrics.py) | Data, objectives and metrics |
+| [scripts/](scripts/) | Checkpoint inspection, prediction metrics and figures |
+| [tests/](tests/) | Automated CPU tests |
 
 ## Code and model availability
 
-- [x] Published paper and citation
-- [x] Architecture and experimental documentation
-- [x] Data links and reported split protocols
-- [ ] Implementation and verified dependency manifest
-- [ ] Exact split files, training and evaluation scripts
-- [ ] Trained checkpoints, subject to availability
-- [ ] Runnable inference examples
+- [x] Published paper, architecture, dataset links and citation
+- [x] Source-derived implementation and dependency guide
+- [x] Training, evaluation, inference and reproduction scripts
+- [x] Automated tests and comparison prediction download link
+- [ ] Exact published dataset split manifests
+- [ ] Original trained AAPCNet checkpoints
+- [ ] Verified reproduction of published numerical results
+
+The seven local CPU tests passed; no real benchmark retraining or reproduction is claimed. Use for research only, not clinical diagnosis.
 
 ## Acknowledgements
 

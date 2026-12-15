@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the published AAPCNet article."
+title: "Attention-Guided Asymmetric Multiscale Polyp Segmentation Network"
+authors:
+  - family-names: Khan
+    given-names: Mukhtiar
+  - family-names: Fu
+    given-names: Shujun
+  - family-names: Ullah
+    given-names: Inam
+doi: 10.1109/TIM.2025.3550626
+repository-code: "https://github.com/Mkhan143/AAPCNet"
+preferred-citation:
+  type: article
+  title: "Attention-Guided Asymmetric Multiscale Polyp Segmentation Network"
+  authors:
+    - family-names: Khan
+      given-names: Mukhtiar
+    - family-names: Fu
+      given-names: Shujun
+    - family-names: Ullah
+      given-names: Inam
+  journal: "IEEE Transactions on Instrumentation and Measurement"
+  volume: 74
+  year: 2025
+  doi: 10.1109/TIM.2025.3550626

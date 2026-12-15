@@ -1,6 +1,6 @@
 # Verification report
 
-> **Availability:** This document describes the prepared local reproduction suite. Executable source files, trained checkpoints and exact splits are not yet available in this repository. Verification results refer to that local candidate, not a new reproduction of the published benchmarks.
+> **Availability:** The source-derived reproduction candidate is included in this repository. Original trained checkpoints and exact splits remain unavailable. Verification results concern the local candidate, not a new reproduction of the published benchmarks.
 
 Environment: Python 3.13.5, PyTorch 2.10.0+cpu, OpenCV 4.13.0, NumPy 2.3.5, CPU.
 
@@ -31,3 +31,7 @@ The source comparison temporarily bypassed the missing pretrained file in memory
 - Manifest-driven CPU evaluation passed on one synthetic held-out image and a randomly initialized full checkpoint; input training image distinct by SHA-256. Metrics CSV, binary mask and continuous NPY map created.
 - Dice threshold, binned ROC, PR, qualitative PDF and external prediction metrics generated on synthetic data.
 - No real data, trained checkpoint, actual historical ablation or baseline inference was tested. The training runner extension has not been exercised end to end on real data. GPU and dependency downloads unverified.
+
+## Source release verification
+
+All seven unit tests passed again in the local reproduction suite before publication. The Git blob hashes of the executable source files and accompanying configuration files match the prepared package. No real-data benchmark or GPU training was run.

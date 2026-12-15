@@ -1,0 +1,2 @@
+# Dataset splits
+No exact published split manifest was provided. Supply the appropriate image/mask folders from your own verified partition. The code checks filename-stem pairing and direct train/validation path overlap; it cannot establish patient-disjointness or detect duplicate image content across different filenames. Do not create a split from summary counts and label it the published split. Training records the exact file paths in `pairs.csv`.

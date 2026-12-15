@@ -1,0 +1,1 @@
+{"size":256,"batch_size":16,"epochs":128,"lr":0.001,"seed":42,"loss":"corrected","selection":"val","color":"bgr"}

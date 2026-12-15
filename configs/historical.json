@@ -1,0 +1,1 @@
+{"size":256,"batch_size":16,"epochs":128,"lr":0.0001,"seed":42,"loss":"historical","selection":"train","legacy_mask":true,"historical_logit_threshold":true,"color":"bgr"}
