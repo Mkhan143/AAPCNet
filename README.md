@@ -37,6 +37,14 @@ AAPCNet is a CNN-based encoder–decoder for pixel-level polyp segmentation in c
 
 ## Architecture
 
+The overall AAPCNet architecture combines a Res2Net-50 encoder, a DAFM bottleneck and progressive SCFM–residual refinement in the decoder. See Fig. 2 of the [published paper](https://doi.org/10.1109/TIM.2025.3550626).
+
+<!-- Architecture asset: upload the supplied figure at assets/aapcnet_architecture.webp, then enable the following image markup.
+<p align="center">
+  <img src="assets/aapcnet_architecture.webp" alt="Overall architecture of AAPCNet" width="100%">
+</p>
+-->
+
 | Component | Function |
 | --- | --- |
 | Res2Net-50 encoder | Bottle2neck split-aggregation extracts hierarchical features. |
@@ -235,7 +243,7 @@ The precise commands, normalization, file formats, checkpoint paths and threshol
 
 ## Acknowledgements
 
-We thank the developers of [Res2Net](https://github.com/Res2Net/Res2Net-PretrainedModels), [PraNet](https://github.com/DengPingFan/PraNet) and [PyTorch](https://pytorch.org/) for their contributions to open research and software. We acknowledge the researchers, clinicians and annotators responsible for Kvasir-SEG, CVC-ClinicDB, CVC-ColonDB, ETIS-Larib, EndoScene and PolypGen.
+We thank the developers of [Res2Net](https://github.com/Res2Net/Res2Net-PretrainedModels), [PraNet](https://github.com/DengPingFan/PraNet), [TransUNet](https://github.com/Beckschen/TransUNet) and [PyTorch](https://pytorch.org/) for their contributions to open research and software. We acknowledge the researchers, clinicians and annotators responsible for Kvasir-SEG, CVC-ClinicDB, CVC-ColonDB, ETIS-Larib, EndoScene and PolypGen.
 
 As reported in the paper, this work received support in part from the National Natural Science Foundation of China (12071263, 11971269, 12171285, 12371492), Young Taishan Scholars Program (TSQN202211321), Distinguished Taishan Scholars Program (TSTP20231251), and Innovation Ability Improvement Project of Science and Technology-Based Small and Medium-sized Enterprises in Shandong Province (2022TSGC2072).
 
